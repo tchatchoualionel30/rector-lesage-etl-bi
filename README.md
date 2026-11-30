@@ -37,11 +37,7 @@ La commande `demo` crée un nouveau dossier dans `sorties` à chaque exécution.
 
 Dans une copie du PBIX, ouvrir **Accueil → Transformer les données ▾ → Modifier les paramètres**. Remplacer `EMBARQUE` par le chemin complet vers le fichier `etat-bi.json` de l’étape voulue dans `sorties`. Valider et appliquer les modifications. Si Power BI conserve l’affichage précédent, cliquer sur **Actualiser**. Les dossiers `01-initial` et `02-rejeu` donnent 66,7 %, et `03-corrige` donne 75 %. Pour retrouver l’instantané autonome, remettre `EMBARQUE`, puis appliquer.
 
-| Étape | Lignes lues | Insérées | Mises à jour | Rejetées | Ignorées | Expéditions | Commandes à temps |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Chargement initial | 34 | 31 | 0 | 3 | 0 | 15 | 8/12 · 66,7 % |
-| Rejeu du lot initial | 34 | 0 | 0 | 0 | 34 | 15 | 8/12 · 66,7 % |
-| Correction EXP-002 | 1 | 0 | 1 | 0 | 0 | 15 | 9/12 · 75 % |
+
 
 Pour un chargement ciblé, utiliser `python -B .\etl.py charger --lot .\donnees\01-initial`. Le script écrit dans `sorties\entrepot.sqlite` et `sorties\etat-bi.json` par défaut. Avec la même base, rejouer le lot initial ou charger `donnees\02-correction`. Les options `--base`, `--sortie`, `--arrete AAAA-MM-JJ` et `--libelle` permettent de modifier ces valeurs.
 
